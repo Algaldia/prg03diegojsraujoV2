@@ -10,11 +10,13 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Profile;
 
 /**
  *
  * @author guest
  */
+@Profile("desktop")
 @Component
 public class TelaProduto extends javax.swing.JFrame {
     
