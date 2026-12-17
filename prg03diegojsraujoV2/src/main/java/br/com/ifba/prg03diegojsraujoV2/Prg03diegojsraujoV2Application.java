@@ -6,8 +6,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication(scanBasePackages = "br.com.ifba")
+@EnableJpaRepositories(basePackages = "br.com.ifba")
 @EntityScan(basePackages = "br.com.ifba")
 public class Prg03diegojsraujoV2Application {
 
@@ -16,6 +18,8 @@ public class Prg03diegojsraujoV2Application {
                 = new SpringApplication(Prg03diegojsraujoV2Application.class);
 
         application.setHeadless(false);
+        
+        application.setAdditionalProfiles("desktop");
 
         ConfigurableApplicationContext context = application.run(args);
 

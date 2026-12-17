@@ -1,7 +1,7 @@
 package br.com.ifba.produto.service;
 
-import br.com.ifba.produto.dao.ProdutoIDao;
 import br.com.ifba.produto.entity.Produto;
+import br.com.ifba.produto.repository.ProdutoRepository;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -9,22 +9,22 @@ import org.springframework.stereotype.Service;
 @Service
 public class ProdutoService implements ProdutoIService {
 
-    private final ProdutoIDao produtoDao;
+    private final ProdutoRepository produtoRepository;
 
-    public ProdutoService(ProdutoIDao produtoDao) {
-        this.produtoDao = produtoDao;
+    public ProdutoService(ProdutoRepository produtoRepository) {
+        this.produtoRepository = produtoRepository;
     }
 
     @Override
     public Produto save(Produto produto) {
         validarProduto(produto);
-        return produtoDao.save(produto);
+        return produtoRepository.save(produto);
     }
 
     @Override
     public Produto update(Produto produto) {
         validarProduto(produto);
-        return produtoDao.update(produto);
+        return produtoRepository.save(produto);
     }
 
     @Override
@@ -33,22 +33,22 @@ public class ProdutoService implements ProdutoIService {
             throw new IllegalArgumentException("Produto não encontrado.");
         }
 
-        produtoDao.delete(produto);
+        produtoRepository.delete(produto);
     }
 
     @Override
     public Produto findById(Long id) {
-        return produtoDao.findById(id);
+        return produtoRepository.findById(id).orElse(null);
     }
 
     @Override
     public List<Produto> findAll() {
-        return produtoDao.findAll();
+        return produtoRepository.findAll();
     }
 
     @Override
     public List<Produto> findByNome(String nome) {
-        return produtoDao.findByNome(nome);
+        return produtoRepository.findByNomeContainingIgnoreCase(nome);
     }
 
     private void validarProduto(Produto produto) {

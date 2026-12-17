@@ -1,180 +1,95 @@
-import br.com.ifba.produto.dao.ProdutoFakeDao;
-import br.com.ifba.produto.service.ProdutoService;
+package br.com.ifba.produto.service;
+
 import br.com.ifba.produto.entity.Produto;
-import java.util.List;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+import br.com.ifba.prg03diegojsraujoV2.Prg03diegojsraujoV2Application;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest(classes = Prg03diegojsraujoV2Application.class)
+@Transactional
 public class ProdutoServiceTeste {
 
-    private ProdutoFakeDao produtoFakeDao;
+    @Autowired
     private ProdutoService produtoService;
 
-    @BeforeEach
-    public void configurar() {
-        produtoFakeDao = new ProdutoFakeDao();
-        produtoService = new ProdutoService(produtoFakeDao);
-    }
-    
     @Test
     public void testarCadastro() {
-
-        Produto produto = new Produto();
-
-        produto.setNome("Arroz");
-        produto.setMarca("Tio João");
-        produto.setPreco(25.50f);
-        produto.setQuantidadeEstoque(10);
-        produto.setLote("L001");
-        produto.setDataValidade("2027-12-31");
+        Produto produto = criarProduto("Arroz");
 
         Produto resultado = produtoService.save(produto);
 
         assertNotNull(resultado);
         assertNotNull(resultado.getCodigo());
         assertEquals("Arroz", resultado.getNome());
-
     }
-    
+
     @Test
     public void testarAtualizacao() {
+        Produto produto = produtoService.save(criarProduto("Arroz"));
 
-        // Primeiro, cadastramos um produto
-        Produto produto = new Produto();
+        produto.setNome("Arroz Integral");
 
-        produto.setNome("Arroz");
-        produto.setMarca("Tio João");
-        produto.setPreco(25.50f);
-        produto.setQuantidadeEstoque(10);
-        produto.setLote("L001");
-        produto.setDataValidade("2027-12-31");
+        Produto atualizado = produtoService.update(produto);
 
-        Produto cadastrado = produtoService.save(produto);
-
-        // Alteramos o nome
-        cadastrado.setNome("Arroz Integral");
-
-        Produto atualizado = produtoService.update(cadastrado);
-
-        // Verificamos o resultado
-        assertNotNull(atualizado);
         assertEquals("Arroz Integral", atualizado.getNome());
-
     }
-    
+
     @Test
     public void testarRemocao() {
+        Produto produto = produtoService.save(criarProduto("Arroz"));
 
-        // Cadastramos um produto
-        Produto produto = new Produto();
+        produtoService.delete(produto);
 
-        produto.setNome("Arroz");
-        produto.setMarca("Tio João");
-        produto.setPreco(25.50f);
-        produto.setQuantidadeEstoque(10);
-        produto.setLote("L001");
-        produto.setDataValidade("2027-12-31");
-
-        Produto cadastrado = produtoService.save(produto);
-
-        // Removemos o produto
-        produtoService.delete(cadastrado);
-
-        // Verificamos se ele realmente foi removido
-        assertNull(produtoService.findById(cadastrado.getCodigo()));
-
+        assertNull(produtoService.findById(produto.getCodigo()));
     }
-    
+
     @Test
     public void testarBuscaPorId() {
+        Produto cadastrado = produtoService.save(criarProduto("Arroz"));
 
-        // Cadastramos um produto
-        Produto produto = new Produto();
-
-        produto.setNome("Arroz");
-        produto.setMarca("Tio João");
-        produto.setPreco(25.50f);
-        produto.setQuantidadeEstoque(10);
-        produto.setLote("L001");
-        produto.setDataValidade("2027-12-31");
-
-        Produto cadastrado = produtoService.save(produto);
-
-        // Buscamos pelo código
         Produto encontrado = produtoService.findById(cadastrado.getCodigo());
 
-        // Verificamos o resultado
         assertNotNull(encontrado);
         assertEquals("Arroz", encontrado.getNome());
         assertEquals(cadastrado.getCodigo(), encontrado.getCodigo());
-
     }
-    
+
     @Test
     public void testarListagem() {
+        produtoService.save(criarProduto("Arroz"));
+        produtoService.save(criarProduto("Feijão"));
 
-        // Cadastramos dois produtos
-        Produto produto1 = new Produto();
-        produto1.setNome("Arroz");
-        produto1.setMarca("Tio João");
-        produto1.setPreco(25.50f);
-        produto1.setQuantidadeEstoque(10);
-        produto1.setLote("L001");
-        produto1.setDataValidade("2027-12-31");
-
-        Produto produto2 = new Produto();
-        produto2.setNome("Feijão");
-        produto2.setMarca("Kicaldo");
-        produto2.setPreco(8.50f);
-        produto2.setQuantidadeEstoque(20);
-        produto2.setLote("L002");
-        produto2.setDataValidade("2027-10-31");
-
-        produtoService.save(produto1);
-        produtoService.save(produto2);
-
-        // Buscamos todos os produtos
         List<Produto> produtos = produtoService.findAll();
 
-        // Verificamos o resultado
-        assertNotNull(produtos);
-        assertEquals(2, produtos.size());
-
+        assertTrue(produtos.size() >= 2);
     }
-    
+
     @Test
     public void testarBuscaPorNome() {
+        produtoService.save(criarProduto("Arroz Integral"));
+        produtoService.save(criarProduto("Feijão Carioca"));
 
-        // Cadastramos dois produtos
-        Produto produto1 = new Produto();
-        produto1.setNome("Arroz Integral");
-        produto1.setMarca("Tio João");
-        produto1.setPreco(25.50f);
-        produto1.setQuantidadeEstoque(10);
-        produto1.setLote("L001");
-        produto1.setDataValidade("2027-12-31");
-
-        Produto produto2 = new Produto();
-        produto2.setNome("Feijão Carioca");
-        produto2.setMarca("Kicaldo");
-        produto2.setPreco(8.50f);
-        produto2.setQuantidadeEstoque(20);
-        produto2.setLote("L002");
-        produto2.setDataValidade("2027-10-31");
-
-        produtoService.save(produto1);
-        produtoService.save(produto2);
-
-        // Buscamos produtos pelo nome
         List<Produto> encontrados = produtoService.findByNome("Arroz");
 
-        // Verificamos o resultado
-        assertNotNull(encontrados);
-        assertEquals(1, encontrados.size());
-        assertEquals("Arroz Integral", encontrados.get(0).getNome());
-
+        assertFalse(encontrados.isEmpty());
+        assertTrue(encontrados.stream()
+                .anyMatch(p -> p.getNome().equals("Arroz Integral")));
     }
 
+    private Produto criarProduto(String nome) {
+        Produto produto = new Produto();
+        produto.setNome(nome);
+        produto.setMarca("Marca Teste");
+        produto.setPreco(25.50f);
+        produto.setQuantidadeEstoque(10);
+        produto.setLote("L001");
+        produto.setDataValidade("2027-12-31");
+        return produto;
+    }
 }

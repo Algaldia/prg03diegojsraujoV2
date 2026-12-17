@@ -13,12 +13,14 @@ import javax.swing.JOptionPane;
 import javax.swing.border.Border;
 import java.util.Arrays;
 import br.com.ifba.usuario.controller.UsuarioIController;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 /**
  *
  * @author guest
  */
+@Profile("desktop")
 @Component
 public class TelaCadastro extends javax.swing.JFrame {
     

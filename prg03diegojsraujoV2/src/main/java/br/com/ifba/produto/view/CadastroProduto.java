@@ -5,17 +5,10 @@
 package br.com.ifba.produto.view;
 
 import br.com.ifba.produto.controller.ProdutoIController;
-import br.com.ifba.produto.dao.ProdutoDao;
-import br.com.ifba.produto.service.ProdutoIService;
-import br.com.ifba.produto.service.ProdutoService;
 import br.com.ifba.produto.entity.Produto;
 import javax.swing.JOptionPane;
-import org.springframework.stereotype.Component;
 
-/**
- *
- * @author guest
- */
+
 public class CadastroProduto extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CadastroProduto.class.getName());

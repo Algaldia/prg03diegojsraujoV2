@@ -18,4 +18,6 @@ public interface UsuarioIService {
     Usuario findByLogin(String login);
     
     boolean autenticar(String login, String senha);
+    
+    boolean existeLogin(String login);
 }

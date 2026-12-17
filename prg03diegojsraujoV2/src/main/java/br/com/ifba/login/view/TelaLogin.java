@@ -9,11 +9,13 @@ import javax.swing.JOptionPane;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.controller.UsuarioIController;
 import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Profile;
 
 /**
  *
  * @author guest
  */
+@Profile("desktop")
 @Component
 public class TelaLogin extends javax.swing.JFrame {
     
