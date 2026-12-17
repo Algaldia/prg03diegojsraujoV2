@@ -5,20 +5,22 @@ import br.com.ifba.produto.repository.ProdutoRepository;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Service
+@RequiredArgsConstructor
 public class ProdutoService implements ProdutoIService {
 
     private final ProdutoRepository produtoRepository;
 
-    public ProdutoService(ProdutoRepository produtoRepository) {
-        this.produtoRepository = produtoRepository;
-    }
-
     @Override
     public Produto save(Produto produto) {
         validarProduto(produto);
-        return produtoRepository.save(produto);
+        Produto produtoSalvo = produtoRepository.save(produto);
+        log.info("Produto cadastrado com sucesso: {}", produtoSalvo.getNome());
+        return produtoSalvo;
     }
 
     @Override

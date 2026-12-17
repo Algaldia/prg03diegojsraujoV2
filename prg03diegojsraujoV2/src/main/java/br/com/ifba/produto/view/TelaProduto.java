@@ -32,7 +32,7 @@ public class TelaProduto extends javax.swing.JFrame {
         initComponents();
         
         this.produtoController = produtoController;
-
+        
         configurarBotoesTabela();
         configurarBusca();
         buscarProdutos();

@@ -3,17 +3,14 @@ package br.com.ifba.usuario.controller;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.service.UsuarioIService;
 import java.util.List;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
+import lombok.RequiredArgsConstructor;
 
 @Controller
+@RequiredArgsConstructor
 public class UsuarioController implements UsuarioIController {
 
     private final UsuarioIService usuarioService;
-
-    public UsuarioController(UsuarioIService usuarioService) {
-        this.usuarioService = usuarioService;
-    }
 
     @Override
     public Usuario save(Usuario usuario) {

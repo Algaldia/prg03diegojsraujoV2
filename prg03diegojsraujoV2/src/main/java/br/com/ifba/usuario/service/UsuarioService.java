@@ -4,19 +4,21 @@ import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.repository.UsuarioRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Service
+@RequiredArgsConstructor
 public class UsuarioService implements UsuarioIService {
 
     private final UsuarioRepository usuarioRepository;
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
-        this.usuarioRepository = usuarioRepository;
-    }
-
     @Override
     public Usuario save(Usuario usuario) {
-        return usuarioRepository.save(usuario);
+        Usuario usuarioSalvo = usuarioRepository.save(usuario);
+        log.info("Usuário cadastrado com sucesso: {}", usuarioSalvo.getLogin());
+        return usuarioSalvo;
     }
 
     @Override
@@ -47,7 +49,14 @@ public class UsuarioService implements UsuarioIService {
     @Override
     public boolean autenticar(String login, String senha) {
         Usuario usuario = usuarioRepository.findByLogin(login);
-        return usuario != null && usuario.autenticar(login, senha);
+
+        boolean autenticado = usuario != null && usuario.autenticar(login, senha);
+
+        if (autenticado) {
+            log.info("Login realizado com sucesso: {}", login);
+        }
+
+        return autenticado;
     }
     
     @Override
