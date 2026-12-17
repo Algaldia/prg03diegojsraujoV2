@@ -1,6 +1,6 @@
 package br.com.ifba.produto.dao;
 
-import br.com.ifba.usuario.entity.Produto;
+import br.com.ifba.produto.entity.Produto;
 import java.util.ArrayList;
 import java.util.List;
 

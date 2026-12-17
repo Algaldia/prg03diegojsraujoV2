@@ -4,21 +4,36 @@
  */
 package br.com.ifba.login.view;
 
+import br.com.ifba.produto.view.TelaProduto;
 import javax.swing.JOptionPane;
 import br.com.ifba.usuario.entity.Usuario;
+import br.com.ifba.usuario.controller.UsuarioIController;
+import org.springframework.stereotype.Component;
 
 /**
  *
  * @author guest
  */
+@Component
 public class TelaLogin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaLogin.class.getName());
+    private final UsuarioIController usuarioController;
+    private final TelaProduto telaProduto;
+    private final TelaCadastro telaCadastro;
 
     /**
      * Creates new form TelaLogin
      */
-    public TelaLogin() {
+    public TelaLogin(
+            UsuarioIController usuarioController,
+            TelaProduto telaProduto,
+            TelaCadastro telaCadastro) {
+
+        this.usuarioController = usuarioController;
+        this.telaProduto = telaProduto;
+        this.telaCadastro = telaCadastro;
+
         initComponents();
     }
 
@@ -176,50 +191,35 @@ public class TelaLogin extends javax.swing.JFrame {
     }//GEN-LAST:event_txtLoginActionPerformed
 
     private void btnLogarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogarActionPerformed
-        Usuario novoUsuario = new Usuario();
-        Usuario usuarioCadastrado = new Usuario();
-        novoUsuario.setLogin(txtLogin.getText());
-        novoUsuario.setSenha(String.valueOf(txtSenha.getPassword()));
-        usuarioCadastrado.setLogin("diego");
-        usuarioCadastrado.setSenha("12345");
+        String login = txtLogin.getText().trim();
+        String senha = String.valueOf(txtSenha.getPassword());
 
-        if(novoUsuario.autenticar(usuarioCadastrado.getLogin(), usuarioCadastrado.getSenha())){
-            JOptionPane.showMessageDialog(null, "Acesso Liberado!");
-        }else{
-            JOptionPane.showMessageDialog(null, "Acesso Negado!!");
+        if (login.isBlank() || senha.isBlank()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Informe o login e a senha."
+            );
+            return;
+        }
+
+        if (usuarioController.autenticar(login, senha)) {
+            JOptionPane.showMessageDialog(this, "Acesso Liberado!");
+            telaProduto.setLocationRelativeTo(null);
+            telaProduto.setVisible(true);
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Login ou senha incorretos."
+            );
         }
     }//GEN-LAST:event_btnLogarActionPerformed
 
     private void lblCadastrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblCadastrarMouseClicked
-        //Cria a tela de cadastrar funcionario.
-        TelaCadastro telaCadastro = new TelaCadastro();
+        telaCadastro.setLocationRelativeTo(null);
         telaCadastro.setVisible(true);
     }//GEN-LAST:event_lblCadastrarMouseClicked
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaLogin().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogar;

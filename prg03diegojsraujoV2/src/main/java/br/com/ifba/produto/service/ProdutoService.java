@@ -1,10 +1,12 @@
 package br.com.ifba.produto.service;
 
 import br.com.ifba.produto.dao.ProdutoIDao;
-import br.com.ifba.usuario.entity.Produto;
+import br.com.ifba.produto.entity.Produto;
 import java.math.BigDecimal;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ProdutoService implements ProdutoIService {
 
     private final ProdutoIDao produtoDao;

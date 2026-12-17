@@ -6,7 +6,7 @@
 package br.com.ifba.produto.dao;
 
 import br.com.ifba.infrastructure.dao.GenericIDao;
-import br.com.ifba.usuario.entity.Produto;
+import br.com.ifba.produto.entity.Produto;
 import java.util.List;
 
 public interface ProdutoIDao extends GenericIDao<Produto> {

@@ -25,7 +25,7 @@ public abstract class Pessoa extends PersistenceEntity{
     protected boolean visivel;
     
     public Pessoa(){
-        
+        this.visivel = true;
     }
     
     public Pessoa(String nome, String cpf, String genero, String dataNascimento, String telefone){

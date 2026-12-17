@@ -7,6 +7,8 @@ import br.com.ifba.usuario.interfaces.Autenticavel;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import javax.swing.JOptionPane;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 
 /**
  *
@@ -17,6 +19,7 @@ import javax.swing.JOptionPane;
 public class Usuario extends Pessoa implements Autenticavel{
     
     //Criando atributos da classe
+    @Enumerated(EnumType.STRING)
     private Cargo cargo;
     private String login;
     private String senha;
@@ -64,9 +67,11 @@ public class Usuario extends Pessoa implements Autenticavel{
     }
     
     @Override
-    public boolean autenticar (String login, String senha){
-        //retorna a comparação de this.login com login e this.senha com senha.
-        return this.login.equals(login) && this.senha.equals(senha);
+    public boolean autenticar(String login, String senha) {
+        return this.login != null
+                && this.senha != null
+                && this.login.equals(login)
+                && this.senha.equals(senha);
     }
     
     @Override

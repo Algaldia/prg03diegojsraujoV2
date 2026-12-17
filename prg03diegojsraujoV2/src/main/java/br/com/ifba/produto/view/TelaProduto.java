@@ -5,21 +5,17 @@
 package br.com.ifba.produto.view;
 
 import br.com.ifba.produto.controller.ProdutoIController;
-import br.com.ifba.usuario.entity.Produto;
-import java.awt.Component;
+import br.com.ifba.produto.entity.Produto;
 import java.util.List;
-import javax.swing.AbstractCellEditor;
-import javax.swing.JButton;
 import javax.swing.JOptionPane;
-import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableCellEditor;
-import javax.swing.table.TableCellRenderer;
+import org.springframework.stereotype.Component;
 
 /**
  *
  * @author guest
  */
+@Component
 public class TelaProduto extends javax.swing.JFrame {
     
     private final ProdutoIController produtoController;
