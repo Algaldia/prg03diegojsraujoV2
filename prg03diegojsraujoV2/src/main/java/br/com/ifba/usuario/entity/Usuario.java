@@ -9,11 +9,15 @@ import jakarta.persistence.Table;
 import javax.swing.JOptionPane;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  *
  * @author guest
  */
+@Getter
+@Setter
 @Entity
 @Table(name = "usuarios")
 public class Usuario extends Pessoa implements Autenticavel{
@@ -36,18 +40,6 @@ public class Usuario extends Pessoa implements Autenticavel{
         this.senha = senha;
     }
 
-    public Cargo getCargo() {
-        return cargo;
-    }
-
-    public String getLogin() {
-        return login;
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-
     public void setCargo(String cargo) {
         if(cargo.equals("Gerente")){
             this.cargo = Cargo.GERENTE;
@@ -56,14 +48,6 @@ public class Usuario extends Pessoa implements Autenticavel{
         } else {
             this.cargo = Cargo.REPOSITOR;
         }
-    }
-
-    public void setLogin(String login) {
-        this.login = login;
-    }
-
-    public void setSenha(String senha) {
-        this.senha = senha;
     }
     
     @Override
