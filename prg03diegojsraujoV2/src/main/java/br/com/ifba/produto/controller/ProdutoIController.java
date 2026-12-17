@@ -1,6 +1,6 @@
 package br.com.ifba.produto.controller;
 
-import br.com.ifba.usuario.entity.Produto;
+import br.com.ifba.produto.entity.Produto;
 import java.util.List;
 
 public interface ProdutoIController {

@@ -8,8 +8,9 @@ import br.com.ifba.produto.controller.ProdutoIController;
 import br.com.ifba.produto.dao.ProdutoDao;
 import br.com.ifba.produto.service.ProdutoIService;
 import br.com.ifba.produto.service.ProdutoService;
-import br.com.ifba.usuario.entity.Produto;
+import br.com.ifba.produto.entity.Produto;
 import javax.swing.JOptionPane;
+import org.springframework.stereotype.Component;
 
 /**
  *

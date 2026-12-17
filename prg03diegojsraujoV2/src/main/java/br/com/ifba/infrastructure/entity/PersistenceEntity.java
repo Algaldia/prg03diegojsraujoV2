@@ -28,7 +28,7 @@ public abstract class PersistenceEntity {
     public PersistenceEntity(){
     }
     
-    public PersistenceEntity(long codigo){
+    public PersistenceEntity(Long codigo){
         this.codigo = codigo;
     }
 

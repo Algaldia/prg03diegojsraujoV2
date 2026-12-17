@@ -4,6 +4,7 @@
  */
 package br.com.ifba.usuario.entity;
 
+import br.com.ifba.produto.entity.Produto;
 import java.util.List;
 
 /**

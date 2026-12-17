@@ -2,7 +2,7 @@
 package br.com.ifba.produto.view;
 
 import br.com.ifba.produto.controller.ProdutoIController;
-import br.com.ifba.usuario.entity.Produto;
+import br.com.ifba.produto.entity.Produto;
 import java.awt.Component;
 import javax.swing.AbstractCellEditor;
 import javax.swing.JButton;

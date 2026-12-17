@@ -1,158 +1,61 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package br.com.ifba.infrastructure.dao;
 
 import br.com.ifba.infrastructure.entity.PersistenceEntity;
-import br.com.ifba.infrastructure.util.JPAUtil;
-
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.Objects;
 
-public class GenericDao<Entity extends PersistenceEntity>
+public abstract class GenericDao<Entity extends PersistenceEntity>
         implements GenericIDao<Entity> {
 
+    @PersistenceContext
+    protected EntityManager em;
+
     private final Class<Entity> tipo;
-    private final JPAUtil jpaUtil = new JPAUtil();
 
     public GenericDao(Class<Entity> tipo) {
         this.tipo = tipo;
     }
 
-    // CADASTRAR
     @Override
+    @Transactional
     public Entity save(Entity objeto) {
-
-        EntityManager em = jpaUtil.retornarEntityManager();
-
-        try {
-            em.getTransaction().begin();
-
-            em.persist(objeto);
-
-            em.getTransaction().commit();
-
-            return objeto;
-
-        } catch (Exception e) {
-
-            if (em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
-
-            throw new RuntimeException(
-                    "Erro ao salvar registro.", e
-            );
-
-        } finally {
-            em.close();
-        }
+        Objects.requireNonNull(objeto, "Erro ao salvar registro.");
+        em.persist(objeto);
+        return objeto;
     }
 
-    // ATUALIZAR
     @Override
+    @Transactional
     public Entity update(Entity objeto) {
-
-        EntityManager em = jpaUtil.retornarEntityManager();
-
-        try {
-            em.getTransaction().begin();
-
-            Entity objetoAtualizado = em.merge(objeto);
-
-            em.getTransaction().commit();
-
-            return objetoAtualizado;
-
-        } catch (Exception e) {
-
-            if (em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
-
-            throw new RuntimeException(
-                    "Erro ao atualizar registro.", e
-            );
-
-        } finally {
-            em.close();
-        }
+        return em.merge(objeto);
     }
 
-    // EXCLUIR
     @Override
+    @Transactional
     public void delete(Entity objeto) {
+        Entity objetoGerenciado = em.contains(objeto)
+                ? objeto
+                : em.merge(objeto);
 
-        EntityManager em = jpaUtil.retornarEntityManager();
-
-        try {
-            em.getTransaction().begin();
-
-            Entity objetoGerenciado = em.contains(objeto)
-                    ? objeto
-                    : em.merge(objeto);
-
-            em.remove(objetoGerenciado);
-
-            em.getTransaction().commit();
-
-        } catch (Exception e) {
-
-            if (em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
-
-            throw new RuntimeException(
-                    "Erro ao excluir registro.", e
-            );
-
-        } finally {
-            em.close();
-        }
+        em.remove(objetoGerenciado);
     }
 
-    // BUSCAR PELO ID
     @Override
+    @Transactional(readOnly = true)
     public Entity findById(Long id) {
-
-        EntityManager em = jpaUtil.retornarEntityManager();
-
-        try {
-            return em.find(tipo, id);
-
-        } catch (Exception e) {
-
-            throw new RuntimeException(
-                    "Erro ao buscar registro pelo ID.", e
-            );
-
-        } finally {
-            em.close();
-        }
+        return em.find(tipo, id);
     }
 
-    // BUSCAR TODOS
     @Override
+    @Transactional(readOnly = true)
     public List<Entity> findAll() {
+        String jpql = "SELECT e FROM "
+                + tipo.getSimpleName() + " e";
 
-        EntityManager em = jpaUtil.retornarEntityManager();
-
-        try {
-            String jpql = "SELECT e FROM "
-                    + tipo.getSimpleName() + " e";
-
-            return em.createQuery(jpql, tipo).getResultList();
-
-        } catch (Exception e) {
-
-            throw new RuntimeException(
-                    "Erro ao buscar todos os registros.", e
-            );
-
-        } finally {
-            em.close();
-        }
+        return em.createQuery(jpql, tipo).getResultList();
     }
 }
-

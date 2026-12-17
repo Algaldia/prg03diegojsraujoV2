@@ -1,17 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
 package br.com.ifba.produto.dao;
 
 import br.com.ifba.infrastructure.dao.GenericDao;
-import br.com.ifba.infrastructure.util.JPAUtil;
-import br.com.ifba.usuario.entity.Produto;
-
-import jakarta.persistence.EntityManager;
+import br.com.ifba.produto.entity.Produto;
 import java.util.List;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
+@Repository
 public class ProdutoDao extends GenericDao<Produto>
         implements ProdutoIDao {
 
@@ -20,27 +15,13 @@ public class ProdutoDao extends GenericDao<Produto>
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Produto> findByNome(String nome) {
-
-    EntityManager em = new JPAUtil().retornarEntityManager();
-
-    try {
-        String jpql =
-                "SELECT p FROM Produto p WHERE LOWER(p.nome) LIKE LOWER(:nome)";
+        String jpql = "SELECT p FROM Produto p "
+                + "WHERE LOWER(p.nome) LIKE LOWER(:nome)";
 
         return em.createQuery(jpql, Produto.class)
                 .setParameter("nome", "%" + nome + "%")
                 .getResultList();
-
-    } catch (Exception e) {
-
-        throw new RuntimeException(
-                "Erro ao buscar produto pelo nome.", e
-        );
-
-    } finally {
-        em.close();
     }
 }
-}
-
